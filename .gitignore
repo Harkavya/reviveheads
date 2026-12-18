@@ -1,0 +1,9 @@
+# Never commit game files: bring your own APK.
+*.apk
+*.apks
+*.so
+*.idsig
+*.jar
+out/
+decoded/
+__pycache__/

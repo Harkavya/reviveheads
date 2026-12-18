@@ -1,0 +1,1751 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 787c8f9..949a5e9 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,131 +1,69 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto" android:sharedUserId="com.noodlecake.blockheads" package="com.noodlecake.blockheads" platformBuildVersionCode="27" platformBuildVersionName="8.1.0">
+-    <supports-gl-texture android:name="GL_OES_compressed_ETC1_RGB8_texture"/>
+-    <uses-feature android:glEsVersion="0x20000" android:required="true"/>
+-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+-    <uses-permission android:name="android.permission.INTERNET"/>
+-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+-    <uses-permission android:name="com.android.vending.BILLING"/>
+-    <supports-screens android:largeScreens="true" android:normalScreens="true" android:resizeable="true" android:smallScreens="false"/>
+-    <application android:debuggable="false" android:hardwareAccelerated="false" android:hasCode="true" android:icon="@drawable/icon" android:isGame="true" android:label="@string/app_name" android:largeHeap="true" android:name="com.apportable.app.VerdeApplication" android:theme="@style/FullScreenActivity">
+-        <meta-data android:name="android.max_aspect" android:value="2.1"/>
+-        <meta-data android:name="android.app.libs" android:value="v cxx System icu CoreFoundation xml2 CommonCrypto Security SystemConfiguration CFNetwork Foundation GraphicsServices CoreGraphics BridgeKit OpenAL gles_apportable pango CoreText CoreAudio AudioFile AudioUnit AudioToolbox NoodleFoundation NoodleCompatibility Application"/>
+-        <meta-data android:name="android.app.lib_name" android:value="Application"/>
+-        <meta-data android:name="android.app_name" android:value="The Blockheads"/>
+-        <meta-data android:name="apportable.iabv3" android:value="true"/>
+-        <meta-data android:name="android.target_app_store" android:value="google"/>
+-        <meta-data android:name="apportable.app.lifecycle_listeners" android:value="com.apportable.iap.ApportableIAP"/>
+-        <meta-data android:name="android.android_market_pubkey" android:value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllCs9jYhZroF66Ztl52rMxLwv1ffIj3owtxGpI5P6nFhv+yBWxz/0/9Ce7jxrjp2N6ajkvgPRo7mzyB1TkudXOzH7xT9Ro/ip018yRuFOu5ayBR3z5tQ8Mzr54MVYNLDM4b7Ol+p4OYRmIKYsFPdOJ4TzcjN8xY+UE2Z+jRdqqpqay1iJc446eYfqehDtviEpd0oPoZDvP35qNHLzTczRoRD1AblGP3Icr4LGp8tFRN7cfRBHPuu7wFx38sT9C5drmiCLFAjOegIwS75Pu7RHLAjae4d/bEzyzHuMLf4EKHy5oQY8niYbykU5YhNbE37b4FUF/2dzmhMfTs/f3RPiwIDAQAB"/>
+-        <meta-data android:name="android.license_key" android:value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllCs9jYhZroF66Ztl52rMxLwv1ffIj3owtxGpI5P6nFhv+yBWxz/0/9Ce7jxrjp2N6ajkvgPRo7mzyB1TkudXOzH7xT9Ro/ip018yRuFOu5ayBR3z5tQ8Mzr54MVYNLDM4b7Ol+p4OYRmIKYsFPdOJ4TzcjN8xY+UE2Z+jRdqqpqay1iJc446eYfqehDtviEpd0oPoZDvP35qNHLzTczRoRD1AblGP3Icr4LGp8tFRN7cfRBHPuu7wFx38sT9C5drmiCLFAjOegIwS75Pu7RHLAjae4d/bEzyzHuMLf4EKHy5oQY8niYbykU5YhNbE37b4FUF/2dzmhMfTs/f3RPiwIDAQAB"/>
+-        <meta-data android:name="apportable.license_key" android:value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllCs9jYhZroF66Ztl52rMxLwv1ffIj3owtxGpI5P6nFhv+yBWxz/0/9Ce7jxrjp2N6ajkvgPRo7mzyB1TkudXOzH7xT9Ro/ip018yRuFOu5ayBR3z5tQ8Mzr54MVYNLDM4b7Ol+p4OYRmIKYsFPdOJ4TzcjN8xY+UE2Z+jRdqqpqay1iJc446eYfqehDtviEpd0oPoZDvP35qNHLzTczRoRD1AblGP3Icr4LGp8tFRN7cfRBHPuu7wFx38sT9C5drmiCLFAjOegIwS75Pu7RHLAjae4d/bEzyzHuMLf4EKHy5oQY8niYbykU5YhNbE37b4FUF/2dzmhMfTs/f3RPiwIDAQAB"/>
+-        <meta-data android:name="apportable.splash_screen_type" android:value="letterbox"/>
+-        <meta-data android:name="apportable.orientation" android:value="portrait"/>
+-        <meta-data android:name="apportable.opengles2" android:value="true"/>
+-        <meta-data android:name="apportable.opengles.fast_color" android:value="true"/>
+-        <meta-data android:name="apportable.abi_list" android:value="armv7a"/>
+-        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:exported="false" android:name="com.google.android.gms.ads.AdActivity" android:theme="@android:style/Theme.Translucent"/>
+-        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <service android:exported="true" android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"/>
+-        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="@string/app_id"/>
++<?xml version='1.0' encoding='utf-8'?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto" package="com.noodlecake.blockheads" platformBuildVersionCode="27" platformBuildVersionName="8.1.0">
++    <supports-gl-texture android:name="GL_OES_compressed_ETC1_RGB8_texture" />
++    <uses-feature android:glEsVersion="0x20000" android:required="true" />
++    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
++    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
++    <uses-permission android:name="android.permission.INTERNET" />
++    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++    <uses-permission android:name="com.android.vending.BILLING" />
++    <supports-screens android:largeScreens="true" android:normalScreens="true" android:resizeable="true" android:smallScreens="false" />
++    <application android:usesCleartextTraffic="true" android:debuggable="false" android:hardwareAccelerated="false" android:hasCode="true" android:icon="@drawable/icon" android:isGame="true" android:label="@string/app_name" android:largeHeap="true" android:name="com.apportable.app.VerdeApplication" android:theme="@style/FullScreenActivity" android:resizeableActivity="false">
++        <meta-data android:name="android.max_aspect" android:value="2.5" />
++        <meta-data android:name="android.app.libs" android:value="v cxx System icu CoreFoundation xml2 CommonCrypto Security SystemConfiguration CFNetwork Foundation GraphicsServices CoreGraphics BridgeKit OpenAL gles_apportable pango CoreText CoreAudio AudioFile AudioUnit AudioToolbox NoodleFoundation NoodleCompatibility Application" />
++        <meta-data android:name="android.app.lib_name" android:value="Application" />
++        <meta-data android:name="android.app_name" android:value="The Blockheads" />
++        <meta-data android:name="apportable.iabv3" android:value="true" />
++        <meta-data android:name="android.target_app_store" android:value="google" />
++        <meta-data android:name="apportable.app.lifecycle_listeners" android:value="com.apportable.iap.ApportableIAP" />
++        <meta-data android:name="android.android_market_pubkey" android:value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllCs9jYhZroF66Ztl52rMxLwv1ffIj3owtxGpI5P6nFhv+yBWxz/0/9Ce7jxrjp2N6ajkvgPRo7mzyB1TkudXOzH7xT9Ro/ip018yRuFOu5ayBR3z5tQ8Mzr54MVYNLDM4b7Ol+p4OYRmIKYsFPdOJ4TzcjN8xY+UE2Z+jRdqqpqay1iJc446eYfqehDtviEpd0oPoZDvP35qNHLzTczRoRD1AblGP3Icr4LGp8tFRN7cfRBHPuu7wFx38sT9C5drmiCLFAjOegIwS75Pu7RHLAjae4d/bEzyzHuMLf4EKHy5oQY8niYbykU5YhNbE37b4FUF/2dzmhMfTs/f3RPiwIDAQAB" />
++        <meta-data android:name="android.license_key" android:value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllCs9jYhZroF66Ztl52rMxLwv1ffIj3owtxGpI5P6nFhv+yBWxz/0/9Ce7jxrjp2N6ajkvgPRo7mzyB1TkudXOzH7xT9Ro/ip018yRuFOu5ayBR3z5tQ8Mzr54MVYNLDM4b7Ol+p4OYRmIKYsFPdOJ4TzcjN8xY+UE2Z+jRdqqpqay1iJc446eYfqehDtviEpd0oPoZDvP35qNHLzTczRoRD1AblGP3Icr4LGp8tFRN7cfRBHPuu7wFx38sT9C5drmiCLFAjOegIwS75Pu7RHLAjae4d/bEzyzHuMLf4EKHy5oQY8niYbykU5YhNbE37b4FUF/2dzmhMfTs/f3RPiwIDAQAB" />
++        <meta-data android:name="apportable.license_key" android:value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllCs9jYhZroF66Ztl52rMxLwv1ffIj3owtxGpI5P6nFhv+yBWxz/0/9Ce7jxrjp2N6ajkvgPRo7mzyB1TkudXOzH7xT9Ro/ip018yRuFOu5ayBR3z5tQ8Mzr54MVYNLDM4b7Ol+p4OYRmIKYsFPdOJ4TzcjN8xY+UE2Z+jRdqqpqay1iJc446eYfqehDtviEpd0oPoZDvP35qNHLzTczRoRD1AblGP3Icr4LGp8tFRN7cfRBHPuu7wFx38sT9C5drmiCLFAjOegIwS75Pu7RHLAjae4d/bEzyzHuMLf4EKHy5oQY8niYbykU5YhNbE37b4FUF/2dzmhMfTs/f3RPiwIDAQAB" />
++        <meta-data android:name="apportable.splash_screen_type" android:value="letterbox" />
++        <meta-data android:name="apportable.orientation" android:value="portrait" />
++        <meta-data android:name="apportable.opengles2" android:value="true" />
++        <meta-data android:name="apportable.opengles.fast_color" android:value="true" />
++        <meta-data android:name="apportable.abi_list" android:value="armv7a" />
++        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+         <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:label="@string/app_name" android:launchMode="singleTask" android:name="com.apportable.activity.VerdeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing">
+             <intent-filter>
+-                <action android:name="android.intent.action.VIEW"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-                <category android:name="android.intent.category.BROWSABLE"/>
+-                <data android:scheme="theblockheads.net/join"/>
++                <action android:name="android.intent.action.VIEW" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <category android:name="android.intent.category.BROWSABLE" />
++                <data android:scheme="theblockheads.net/join" />
+             </intent-filter>
+             <intent-filter>
+-                <action android:name="android.intent.action.VIEW"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-                <category android:name="android.intent.category.BROWSABLE"/>
+-                <data android:scheme="theblockheads.net/join"/>
++                <action android:name="android.intent.action.VIEW" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <category android:name="android.intent.category.BROWSABLE" />
++                <data android:scheme="theblockheads.net/join" />
+             </intent-filter>
+             <intent-filter>
+-                <action android:name="android.intent.action.MAIN"/>
+-                <category android:name="android.intent.category.LAUNCHER"/>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
+             </intent-filter>
+             <intent-filter>
+-                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
++                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+             </intent-filter>
+             <intent-filter>
+-                <action android:name="android.intent.action.VIEW"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-                <category android:name="android.intent.category.BROWSABLE"/>
+-                <data android:host="theblockheads.net" android:scheme="http"/>
+-                <data android:host="blockheads.noodlecake.com" android:scheme="http"/>"
++                <action android:name="android.intent.action.VIEW" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <category android:name="android.intent.category.BROWSABLE" />
++                <data android:host="theblockheads.net" android:scheme="http" />
++                <data android:host="blockheads.noodlecake.com" android:scheme="http" />"
+ </intent-filter>
+         </activity>
+-        <service android:exported="false" android:name="com.apportable.media.AudioManagerService"/>
+-        <service android:name="com.apportable.iap.BillingService"/>
++        <service android:exported="false" android:name="com.apportable.media.AudioManagerService" />
++        <service android:name="com.apportable.iap.BillingService" />
+         <receiver android:name="com.apportable.iap.BillingReceiver">
+             <intent-filter>
+-                <action android:name="com.android.vending.billing.IN_APP_NOTIFY"/>
+-                <action android:name="com.android.vending.billing.RESPONSE_CODE"/>
+-                <action android:name="com.android.vending.billing.PURCHASE_STATE_CHANGED"/>
++                <action android:name="com.android.vending.billing.IN_APP_NOTIFY" />
++                <action android:name="com.android.vending.billing.RESPONSE_CODE" />
++                <action android:name="com.android.vending.billing.PURCHASE_STATE_CHANGED" />
+             </intent-filter>
+         </receiver>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:hardwareAccelerated="true" android:name="com.flurry.android.FlurryFullscreenTakeoverActivity"/>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:name="com.google.android.gms.ads.AdActivity" android:theme="@android:style/Theme.Translucent"/>
+-        <activity android:configChanges="orientation|screenSize" android:name="com.applovin.adview.AppLovinInterstitialActivity"/>
+-        <activity android:configChanges="orientation|screenSize" android:name="com.applovin.adview.AppLovinConfirmationActivity"/>
+-        <meta-data android:name="applovin.sdk.key" android:value="lK0onfx2-L-p8f6Mkok9rglJ-Ti9bi9L2A7pq3rpPpbTSivAUdKKI3dHcKQD2aT4lguZkiM8Wzg-fZ98BTTUX5"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:excludeFromRecents="true" android:hardwareAccelerated="true" android:name="com.chartboost.sdk.CBImpressionActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:hardwareAccelerated="true" android:name="com.unity3d.services.ads.adunit.AdUnitActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:hardwareAccelerated="true" android:name="com.unity3d.services.ads.adunit.AdUnitTransparentActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:hardwareAccelerated="false" android:name="com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:hardwareAccelerated="false" android:name="com.unity3d.services.ads.adunit.AdUnitSoftwareActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:launchMode="singleTop" android:name="com.vungle.warren.ui.VungleActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:hardwareAccelerated="true" android:launchMode="singleTop" android:name="com.vungle.warren.ui.VungleFlexViewActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:name="com.vungle.publisher.VideoFullScreenAdActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:name="com.vungle.publisher.MraidFullScreenAdActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:name="com.vungle.publisher.FlexViewAdActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:name="com.facebook.ads.AudienceNetworkActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:name="com.facebook.ads.internal.ipc.RemoteANActivity" android:process=":adnw" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <service android:exported="false" android:name="com.facebook.ads.internal.ipc.AdsProcessPriorityService"/>
+-        <service android:exported="false" android:name="com.facebook.ads.internal.ipc.AdsMessengerService" android:process=":adnw"/>
+-        <activity android:configChanges="orientation|screenSize" android:hardwareAccelerated="true" android:name="com.ironsource.sdk.controller.ControllerActivity"/>
+-        <activity android:configChanges="orientation|screenSize" android:hardwareAccelerated="true" android:name="com.ironsource.sdk.controller.InterstitialActivity" android:theme="@android:style/Theme.Translucent"/>
+-        <activity android:configChanges="orientation|screenSize" android:hardwareAccelerated="true" android:name="com.ironsource.sdk.controller.OpenUrlActivity" android:theme="@android:style/Theme.Translucent"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize" android:name="com.heyzap.sdk.ads.HeyzapInterstitialActivity"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize" android:name="com.heyzap.sdk.ads.HeyzapVideoActivity"/>
+-        <activity android:name="com.heyzap.sdk.ads.HeyzapProxyActivity"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize" android:name="com.heyzap.sdk.ads.VASTActivity"/>
+-        <activity android:name="com.heyzap.sdk.ads.MediationTestActivity"/>
+-        <receiver android:name="com.heyzap.sdk.ads.PackageAddedReceiver">
+-            <intent-filter>
+-                <data android:scheme="package"/>
+-                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+-            </intent-filter>
+-        </receiver>
+-        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+-        <receiver android:enabled="true" android:exported="false" android:name="com.heyzap.mediation.handler.IntergrationsReciever">
+-            <intent-filter>
+-                <action android:name="com.gameofwhales.action.Response"/>
+-            </intent-filter>
+-        </receiver>
+-        <receiver android:enabled="true" android:exported="false" android:name="com.fyber.inneractive.sdk.mraid.IAMraidKit">
+-            <intent-filter>
+-                <action android:name="com.fyber.inneractive.sdk.intent.action.REGISTER_KIT"/>
+-            </intent-filter>
+-        </receiver>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:name="com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <receiver android:enabled="true" android:exported="false" android:name="com.fyber.inneractive.sdk.nativead.IANativeKit">
+-            <intent-filter>
+-                <action android:name="com.fyber.inneractive.sdk.intent.action.REGISTER_KIT"/>
+-            </intent-filter>
+-        </receiver>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:name="com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:name="com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <receiver android:enabled="true" android:exported="false" android:name="com.fyber.inneractive.sdk.video.IAVideoKit">
+-            <intent-filter>
+-                <action android:name="com.fyber.inneractive.sdk.intent.action.REGISTER_KIT"/>
+-            </intent-filter>
+-        </receiver>
+-        <activity android:name="com.apportable.ui.TextViewHaxActivity"/>
+-        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="@string/app_id"/>
+-        <activity android:configChanges="keyboardHidden|orientation" android:name="com.noodlecake.noodlewebview.BlockheadsWebView" android:theme="@style/NoActionBar"/>
++        <uses-library android:name="org.apache.http.legacy" android:required="false" />
++        <activity android:name="com.apportable.ui.TextViewHaxActivity" />
++        <activity android:configChanges="keyboardHidden|orientation" android:name="com.noodlecake.noodlewebview.BlockheadsWebView" android:theme="@style/NoActionBar" />
+     </application>
+-</manifest>
++</manifest>
+\ No newline at end of file
+diff --git a/apktool.yml b/apktool.yml
+index e9ce80d..d7ae0db 100644
+--- a/apktool.yml
++++ b/apktool.yml
+@@ -1,11 +1,11 @@
+ version: 3.0.3
+-apkFileName: orig.apk
++apkFileName: the-blockheads-1-7-6.apk
+ usesFramework:
+   ids:
+   - 1
+ sdkInfo:
+   minSdkVersion: 12
+-  targetSdkVersion: 27
++  targetSdkVersion: '28'
+ versionInfo:
+   versionCode: 1564553369
+   versionName: 1.7.6
+diff --git a/assets/GameResources/instructions/style.css b/assets/GameResources/instructions/style.css
+index 1e70b8e..26ee0c0 100644
+--- a/assets/GameResources/instructions/style.css
++++ b/assets/GameResources/instructions/style.css
+@@ -3,7 +3,7 @@ body {
+ 	background: #012600 url(mainMenuBackground.jpg) no-repeat;
+ 	background-color:#7cadea;
+ 	color: #0A1136;
+-	font: medium "Helvetica";
++	font: medium "Sans";
+ 	padding: 10px;
+ }
+ 
+diff --git a/smali/com/apportable/LibraryManager.smali b/smali/com/apportable/LibraryManager.smali
+index 2c4c5be..9810227 100644
+--- a/smali/com/apportable/LibraryManager.smali
++++ b/smali/com/apportable/LibraryManager.smali
+@@ -2793,6 +2793,8 @@
+     .line 223
+     iget-boolean v2, p2, Lcom/apportable/LibraryManager$LibraryInfo;->isStandard:Z
+ 
++    const/4 v2, 0x1
++
+     if-eqz v2, :cond_1
+ 
+     .line 224
+diff --git a/smali_classes2/com/apportable/flurry/FlurryAnalyticsShim.smali b/smali_classes2/com/apportable/flurry/FlurryAnalyticsShim.smali
+index c288d9b..d8334a7 100644
+--- a/smali_classes2/com/apportable/flurry/FlurryAnalyticsShim.smali
++++ b/smali_classes2/com/apportable/flurry/FlurryAnalyticsShim.smali
+@@ -15,59 +15,7 @@
+ .end method
+ 
+ .method public static nativeInitWithApiKey(Landroid/content/Context;Ljava/lang/String;)V
+-    .locals 4
+-
+-    .prologue
+-    const/4 v2, 0x1
+-
+-    .line 17
+-    const-string v0, "FlurryAnalyticsShim"
+-
+-    const-string v1, "Starting flurry..."
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 18
+-    new-instance v0, Lcom/flurry/android/FlurryAgent$Builder;
+-
+-    invoke-direct {v0}, Lcom/flurry/android/FlurryAgent$Builder;-><init>()V
+-
+-    .line 19
+-    invoke-virtual {v0, v2}, Lcom/flurry/android/FlurryAgent$Builder;->withLogEnabled(Z)Lcom/flurry/android/FlurryAgent$Builder;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x2
+-
+-    .line 20
+-    invoke-virtual {v0, v1}, Lcom/flurry/android/FlurryAgent$Builder;->withLogLevel(I)Lcom/flurry/android/FlurryAgent$Builder;
+-
+-    move-result-object v0
+-
+-    .line 21
+-    invoke-virtual {v0, v2}, Lcom/flurry/android/FlurryAgent$Builder;->withCaptureUncaughtExceptions(Z)Lcom/flurry/android/FlurryAgent$Builder;
+-
+-    move-result-object v0
+-
+-    const-wide/16 v2, 0x2710
+-
+-    .line 22
+-    invoke-virtual {v0, v2, v3}, Lcom/flurry/android/FlurryAgent$Builder;->withContinueSessionMillis(J)Lcom/flurry/android/FlurryAgent$Builder;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/apportable/flurry/FlurryAnalyticsShim$1;
+-
+-    invoke-direct {v1}, Lcom/apportable/flurry/FlurryAnalyticsShim$1;-><init>()V
+-
+-    .line 23
+-    invoke-virtual {v0, v1}, Lcom/flurry/android/FlurryAgent$Builder;->withListener(Lcom/flurry/android/FlurryAgentListener;)Lcom/flurry/android/FlurryAgent$Builder;
+-
+-    move-result-object v0
+-
+-    .line 29
+-    invoke-virtual {v0, p0, p1}, Lcom/flurry/android/FlurryAgent$Builder;->build(Landroid/content/Context;Ljava/lang/String;)V
++    .locals 0
+ 
+-    .line 30
+     return-void
+ .end method
+diff --git a/smali_classes2/com/apportable/iap/ApportableIAP.smali b/smali_classes2/com/apportable/iap/ApportableIAP.smali
+index 0839987..4ab97ac 100644
+--- a/smali_classes2/com/apportable/iap/ApportableIAP.smali
++++ b/smali_classes2/com/apportable/iap/ApportableIAP.smali
+@@ -1084,50 +1084,11 @@
+ .end method
+ 
+ .method public querySkus(JLjava/lang/String;)Z
+-    .locals 3
+-
+-    .prologue
+-    .line 218
+-    const-string v0, ","
+-
+-    invoke-virtual {p3, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+-
+-    move-result-object v0
+-
+-    .line 219
+-    sget-object v1, Lcom/apportable/iap/ApportableIAP;->mV3IabHelper:Lcom/apportable/iab/IabHelper;
+-
+-    if-eqz v1, :cond_0
+-
+-    sget-boolean v1, Lcom/apportable/iap/ApportableIAP;->mBillingSupported:Z
+-
+-    if-eqz v1, :cond_0
+-
+-    .line 220
+-    new-instance v1, Lcom/apportable/iap/ApportableIAP$3;
+-
+-    invoke-direct {v1, p0, p1, p2}, Lcom/apportable/iap/ApportableIAP$3;-><init>(Lcom/apportable/iap/ApportableIAP;J)V
+-
+-    .line 245
+-    sget-object v2, Lcom/apportable/iap/ApportableIAP;->mV3IabHelper:Lcom/apportable/iab/IabHelper;
+-
+-    invoke-virtual {v2, v0, v1}, Lcom/apportable/iab/IabHelper;->querySkuDetailsAsync(Ljava/util/List;Lcom/apportable/iab/IabHelper$QueryInventoryFinishedListener;)V
+-
+-    .line 246
+-    const/4 v0, 0x1
+-
+-    .line 248
+-    :goto_0
+-    return v0
++    .locals 1
+ 
+-    :cond_0
+     const/4 v0, 0x0
+ 
+-    goto :goto_0
++    return v0
+ .end method
+ 
+ .method public restoreTransactions()Z
+diff --git a/smali_classes2/com/apportable/plusgames/PlusGamesManager.smali b/smali_classes2/com/apportable/plusgames/PlusGamesManager.smali
+index 929682a..abc39f7 100644
+--- a/smali_classes2/com/apportable/plusgames/PlusGamesManager.smali
++++ b/smali_classes2/com/apportable/plusgames/PlusGamesManager.smali
+@@ -336,96 +336,9 @@
+ .end method
+ 
+ .method public awardAchievement(Ljava/lang/String;)V
+-    .locals 3
+-
+-    .prologue
+-    .line 308
+-    invoke-virtual {p0}, Lcom/apportable/plusgames/PlusGamesManager;->isLoggedIn()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 309
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "User is not logged in to PlusGames"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 323
+-    :goto_0
+     return-void
+-
+-    .line 313
+-    :cond_0
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mAchievementsLoaded:Ljava/util/concurrent/atomic/AtomicBoolean;
+-
+-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+-
+-    move-result v0
+-
+-    const/4 v1, 0x1
+-
+-    if-ne v0, v1, :cond_2
+-
+-    .line 314
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mAchievementMaxes:Ljava/util/HashMap;
+-
+-    invoke-virtual {v0, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    .line 316
+-    const-wide/high16 v0, 0x4059000000000000L    # 100.0
+-
+-    invoke-virtual {p0, p1, v0, v1}, Lcom/apportable/plusgames/PlusGamesManager;->updateAchievement(Ljava/lang/String;D)V
+-
+-    goto :goto_0
+-
+-    .line 318
+-    :cond_1
+-    sget-object v0, Lcom/google/android/gms/games/Games;->Achievements:Lcom/google/android/gms/games/achievement/Achievements;
+-
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v0, v1, p1}, Lcom/google/android/gms/games/achievement/Achievements;->unlock(Lcom/google/android/gms/common/api/GoogleApiClient;Ljava/lang/String;)V
+-
+-    goto :goto_0
+-
+-    .line 321
+-    :cond_2
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "awardAchievement("
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    const-string v2, ") called before achievements are loaded"
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public callbackListenerReceivedCallback(Ljava/lang/String;)V
+@@ -442,29 +355,8 @@
+ .end method
+ 
+ .method public connect(Landroid/view/View;)V
+-    .locals 2
+-
+-    .prologue
+-    .line 133
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "Connecting"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 134
+-    invoke-static {}, Lcom/apportable/activity/VerdeActivity;->getActivity()Lcom/apportable/activity/VerdeActivity;
+-
+-    .line 138
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mActivity:Landroid/app/Activity;
+-
+-    new-instance v1, Lcom/apportable/plusgames/PlusGamesManager$2;
+-
+-    invoke-direct {v1, p0, p1}, Lcom/apportable/plusgames/PlusGamesManager$2;-><init>(Lcom/apportable/plusgames/PlusGamesManager;Landroid/view/View;)V
+-
+-    invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
++    .locals 0
+ 
+-    .line 151
+     return-void
+ .end method
+ 
+@@ -779,36 +671,9 @@
+ .end method
+ 
+ .method public incrementAchievement(Ljava/lang/String;I)V
+-    .locals 2
+-
+-    .prologue
+-    .line 334
+-    invoke-virtual {p0}, Lcom/apportable/plusgames/PlusGamesManager;->isLoggedIn()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 335
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "User must be logged in to submit achievements"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 339
+-    :goto_0
+     return-void
+-
+-    .line 338
+-    :cond_0
+-    sget-object v0, Lcom/google/android/gms/games/Games;->Achievements:Lcom/google/android/gms/games/achievement/Achievements;
+-
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v0, v1, p1, p2}, Lcom/google/android/gms/games/achievement/Achievements;->increment(Lcom/google/android/gms/common/api/GoogleApiClient;Ljava/lang/String;I)V
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public isAchievementsLoaded()Z
+@@ -876,31 +741,9 @@
+ .method public isLoggedIn()Z
+     .locals 1
+ 
+-    .prologue
+-    .line 249
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    if-eqz v0, :cond_0
+-
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-virtual {v0}, Lcom/google/android/gms/common/api/GoogleApiClient;->isConnected()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    .line 250
+-    const/4 v0, 0x1
+-
+-    .line 252
+-    :goto_0
+-    return v0
+-
+-    :cond_0
+     const/4 v0, 0x0
+ 
+-    goto :goto_0
++    return v0
+ .end method
+ 
+ .method public leaveConnectedRoom()V
+@@ -2388,147 +2231,32 @@
+ .end method
+ 
+ .method public pullAchievements()V
+-    .locals 2
+-
+-    .prologue
+-    .line 342
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "Ben deleted the pull achievements stuff because it was deprecated and didn\'t work with newer GPGS. Feel free to curse his name. You can probably ignore this warning unless the game has a custom achievements UI, or potentially if it has some fancy achievement logic for if you were offline when an achievement was submitted"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 343
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/Thread;->getStackTrace()[Ljava/lang/StackTraceElement;
+-
+-    move-result-object v1
+-
+-    invoke-static {v1}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 344
+     return-void
+ .end method
+ 
+ .method public pullLeaderboardMetadata()V
+-    .locals 2
+-
+-    .prologue
+-    .line 365
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "Ben deleted this stuff because it was deprecated and didn\'t work with newer GPGS. Feel free to curse his name."
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 366
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/Thread;->getStackTrace()[Ljava/lang/StackTraceElement;
+-
+-    move-result-object v1
+-
+-    invoke-static {v1}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 367
+     return-void
+ .end method
+ 
+ .method public pullScores(Ljava/lang/String;II)V
+-    .locals 2
+-
+-    .prologue
+-    .line 383
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "Ben deleted this stuff because it was deprecated and didn\'t work with newer GPGS. Feel free to curse his name."
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 384
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/Thread;->getStackTrace()[Ljava/lang/StackTraceElement;
+-
+-    move-result-object v1
+-
+-    invoke-static {v1}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 385
+     return-void
+ .end method
+ 
+ .method public pullUserScore(Ljava/lang/String;II)V
+-    .locals 2
+-
+-    .prologue
+-    .line 378
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "Ben deleted this stuff because it was deprecated and didn\'t work with newer GPGS. Feel free to curse his name."
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 379
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/Thread;->getStackTrace()[Ljava/lang/StackTraceElement;
+-
+-    move-result-object v1
+-
+-    invoke-static {v1}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 380
+     return-void
+ .end method
+ 
+ .method public reconnect()V
+-    .locals 2
+-
+-    .prologue
+-    .line 121
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mActivity:Landroid/app/Activity;
+-
+-    new-instance v1, Lcom/apportable/plusgames/PlusGamesManager$1;
+-
+-    invoke-direct {v1, p0}, Lcom/apportable/plusgames/PlusGamesManager$1;-><init>(Lcom/apportable/plusgames/PlusGamesManager;)V
+-
+-    invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
++    .locals 0
+ 
+-    .line 127
+     return-void
+ .end method
+ 
+@@ -2698,37 +2426,9 @@
+ .end method
+ 
+ .method public showAchievements()V
+-    .locals 3
+-
+-    .prologue
+-    .line 279
+-    invoke-virtual {p0}, Lcom/apportable/plusgames/PlusGamesManager;->isLoggedIn()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
++    .locals 0
+ 
+-    .line 283
+-    :goto_0
+     return-void
+-
+-    .line 282
+-    :cond_0
+-    iget-object v0, p0, Lcom/apportable/plusgames/PlusGamesManager;->mActivity:Landroid/app/Activity;
+-
+-    sget-object v1, Lcom/google/android/gms/games/Games;->Achievements:Lcom/google/android/gms/games/achievement/Achievements;
+-
+-    iget-object v2, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v1, v2}, Lcom/google/android/gms/games/achievement/Achievements;->getAchievementsIntent(Lcom/google/android/gms/common/api/GoogleApiClient;)Landroid/content/Intent;
+-
+-    move-result-object v1
+-
+-    const/16 v2, 0x53a
+-
+-    invoke-virtual {v0, v1, v2}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public showInvitationInbox()V
+@@ -2764,70 +2464,9 @@
+ .end method
+ 
+ .method public showLeaderboard(Ljava/lang/String;)V
+-    .locals 3
+-
+-    .prologue
+-    .line 350
+-    invoke-virtual {p0}, Lcom/apportable/plusgames/PlusGamesManager;->isLoggedIn()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 351
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "User must be logged in to view leaderboards"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 362
+-    :goto_0
+     return-void
+-
+-    .line 356
+-    :cond_0
+-    if-eqz p1, :cond_1
+-
+-    const-string v0, ""
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_2
+-
+-    .line 357
+-    :cond_1
+-    sget-object v0, Lcom/google/android/gms/games/Games;->Leaderboards:Lcom/google/android/gms/games/leaderboard/Leaderboards;
+-
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v0, v1}, Lcom/google/android/gms/games/leaderboard/Leaderboards;->getAllLeaderboardsIntent(Lcom/google/android/gms/common/api/GoogleApiClient;)Landroid/content/Intent;
+-
+-    move-result-object v0
+-
+-    .line 361
+-    :goto_1
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mActivity:Landroid/app/Activity;
+-
+-    const/16 v2, 0x53b
+-
+-    invoke-virtual {v1, v0, v2}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
+-
+-    goto :goto_0
+-
+-    .line 359
+-    :cond_2
+-    sget-object v0, Lcom/google/android/gms/games/Games;->Leaderboards:Lcom/google/android/gms/games/leaderboard/Leaderboards;
+-
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v0, v1, p1}, Lcom/google/android/gms/games/leaderboard/Leaderboards;->getLeaderboardIntent(Lcom/google/android/gms/common/api/GoogleApiClient;Ljava/lang/String;)Landroid/content/Intent;
+-
+-    move-result-object v0
+-
+-    goto :goto_1
+ .end method
+ 
+ .method showWaitingRoom(Lcom/google/android/gms/games/multiplayer/realtime/Room;)V
+@@ -2893,69 +2532,15 @@
+ .end method
+ 
+ .method public submitLeaderboardScore(Ljava/lang/String;J)V
+-    .locals 2
+-
+-    .prologue
+-    .line 394
+-    invoke-virtual {p0}, Lcom/apportable/plusgames/PlusGamesManager;->isLoggedIn()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 395
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "User is not logged in to PlusGames. Cannot submit score."
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 400
+-    :goto_0
+     return-void
+-
+-    .line 399
+-    :cond_0
+-    sget-object v0, Lcom/google/android/gms/games/Games;->Leaderboards:Lcom/google/android/gms/games/leaderboard/Leaderboards;
+-
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v0, v1, p1, p2, p3}, Lcom/google/android/gms/games/leaderboard/Leaderboards;->submitScore(Lcom/google/android/gms/common/api/GoogleApiClient;Ljava/lang/String;J)V
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public unlockAchievement(Ljava/lang/String;)V
+-    .locals 2
+-
+-    .prologue
+-    .line 326
+-    invoke-virtual {p0}, Lcom/apportable/plusgames/PlusGamesManager;->isLoggedIn()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 327
+-    sget-object v0, Lcom/apportable/plusgames/PlusGamesManager;->LOG:Ljava/lang/String;
+-
+-    const-string v1, "User must be logged in to submit achievements"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    .locals 0
+ 
+-    .line 331
+-    :goto_0
+     return-void
+-
+-    .line 330
+-    :cond_0
+-    sget-object v0, Lcom/google/android/gms/games/Games;->Achievements:Lcom/google/android/gms/games/achievement/Achievements;
+-
+-    iget-object v1, p0, Lcom/apportable/plusgames/PlusGamesManager;->mApiClient:Lcom/google/android/gms/common/api/GoogleApiClient;
+-
+-    invoke-interface {v0, v1, p1}, Lcom/google/android/gms/games/achievement/Achievements;->unlock(Lcom/google/android/gms/common/api/GoogleApiClient;Ljava/lang/String;)V
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public updateAchievement(Ljava/lang/String;D)V
+diff --git a/smali_classes2/com/heyzap/sdk/ads/HeyzapAds.smali b/smali_classes2/com/heyzap/sdk/ads/HeyzapAds.smali
+index e6a4e65..090c53f 100644
+--- a/smali_classes2/com/heyzap/sdk/ads/HeyzapAds.smali
++++ b/smali_classes2/com/heyzap/sdk/ads/HeyzapAds.smali
+@@ -665,57 +665,16 @@
+ .end method
+ 
+ .method public static assertStarted()Z
+-    .locals 2
++    .locals 1
+ 
+-    .prologue
+     const/4 v0, 0x0
+ 
+-    .line 427
+-    invoke-static {}, Lcom/heyzap/sdk/ads/HeyzapAds;->hasStarted()Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_1
+-
+-    .line 428
+-    sget-boolean v1, Lcom/heyzap/sdk/ads/HeyzapAds;->b:Z
+-
+-    if-eqz v1, :cond_0
+-
+-    .line 435
+-    :goto_0
+     return v0
+-
+-    .line 431
+-    :cond_0
+-    const-string v1, "Heyzap needs to be started. Call HeyzapAds.start(\'<publisher_id>\', activity) from either the onCreate or onResume methods in your Activity."
+-
+-    invoke-static {v1}, Lcom/heyzap/internal/DevLogger;->warn(Ljava/lang/String;)V
+-
+-    goto :goto_0
+-
+-    .line 435
+-    :cond_1
+-    const/4 v0, 0x1
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public static changeActivity(Landroid/app/Activity;)V
+-    .locals 1
+-
+-    .prologue
+-    .line 459
+-    invoke-static {}, Lcom/heyzap/mediation/d;->a()Lcom/heyzap/mediation/d;
+-
+-    move-result-object v0
+-
+-    .line 3518
+-    iget-object v0, v0, Lcom/heyzap/mediation/d;->f:Lcom/heyzap/internal/d;
+-
+-    invoke-virtual {v0, p0}, Lcom/heyzap/internal/d;->a(Landroid/content/Context;)V
++    .locals 0
+ 
+-    .line 460
+     return-void
+ .end method
+ 
+@@ -883,49 +842,11 @@
+ .end method
+ 
+ .method public static hasStarted()Z
+-    .locals 2
+-
+-    .prologue
+-    const/4 v1, 0x0
+-
+-    .line 419
+-    sget-boolean v0, Lcom/heyzap/sdk/ads/HeyzapAds;->b:Z
+-
+-    if-eqz v0, :cond_0
++    .locals 1
+ 
+-    move v0, v1
++    const/4 v0, 0x0
+ 
+-    .line 423
+-    :goto_0
+     return v0
+-
+-    .line 422
+-    :cond_0
+-    sget-object v0, Lcom/heyzap/sdk/ads/HeyzapAds;->a:Ljava/util/concurrent/atomic/AtomicReference;
+-
+-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Lcom/heyzap/common/c/k;
+-
+-    .line 423
+-    if-eqz v0, :cond_1
+-
+-    invoke-virtual {v0}, Lcom/heyzap/common/c/k;->isDone()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    const/4 v0, 0x1
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    move v0, v1
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public static isNetworkInitialized(Ljava/lang/String;)Z
+@@ -980,104 +901,11 @@
+ .end method
+ 
+ .method public static onBackPressed()Z
+-    .locals 4
+-
+-    .prologue
+-    const/4 v1, 0x0
+-
+-    .line 517
+-    invoke-static {}, Lcom/heyzap/sdk/ads/HeyzapAds;->hasStarted()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_1
++    .locals 1
+ 
+-    move v0, v1
++    const/4 v0, 0x0
+ 
+-    .line 535
+-    :cond_0
+-    :goto_0
+     return v0
+-
+-    .line 520
+-    :cond_1
+-    invoke-static {}, Lcom/heyzap/mediation/d;->a()Lcom/heyzap/mediation/d;
+-
+-    move-result-object v0
+-
+-    .line 7534
+-    iget-object v0, v0, Lcom/heyzap/mediation/d;->a:Lcom/heyzap/mediation/c/c;
+-
+-    .line 8293
+-    iget-object v0, v0, Lcom/heyzap/mediation/c/c;->a:Lcom/heyzap/common/c/k;
+-
+-    .line 521
+-    invoke-interface {v0}, Ljava/util/concurrent/Future;->isDone()Z
+-
+-    move-result v2
+-
+-    if-nez v2, :cond_2
+-
+-    move v0, v1
+-
+-    .line 522
+-    goto :goto_0
+-
+-    .line 527
+-    :cond_2
+-    :try_start_0
+-    invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Lcom/heyzap/mediation/c/b;
+-
+-    .line 9128
+-    iget-object v0, v0, Lcom/heyzap/mediation/c/b;->i:Lcom/heyzap/mediation/b/b;
+-
+-    .line 527
+-    invoke-virtual {v0}, Lcom/heyzap/mediation/b/b;->a()Ljava/util/List;
+-
+-    move-result-object v0
+-
+-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object v2
+-
+-    move v0, v1
+-
+-    :cond_3
+-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v3
+-
+-    if-eqz v3, :cond_0
+-
+-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Lcom/heyzap/mediation/a/c;
+-
+-    .line 528
+-    invoke-virtual {v0}, Lcom/heyzap/mediation/a/c;->e()Z
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    move-result v0
+-
+-    .line 529
+-    if-eqz v0, :cond_3
+-
+-    goto :goto_0
+-
+-    .line 535
+-    :catch_0
+-    move-exception v0
+-
+-    move v0, v1
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public static onPurchaseComplete(Ljava/lang/String;Ljava/lang/String;I)V
+@@ -1223,40 +1051,14 @@
+ .end method
+ 
+ .method public static pauseExpensiveWork()V
+-    .locals 1
+-
+-    .prologue
+-    .line 478
+-    invoke-static {}, Lcom/heyzap/mediation/d;->a()Lcom/heyzap/mediation/d;
+-
+-    move-result-object v0
+-
+-    .line 3548
+-    iget-object v0, v0, Lcom/heyzap/mediation/d;->c:Lcom/heyzap/common/c/j$a;
+-
+-    .line 478
+-    invoke-virtual {v0}, Lcom/heyzap/common/c/j$a;->b()V
++    .locals 0
+ 
+-    .line 479
+     return-void
+ .end method
+ 
+ .method public static resumeExpensiveWork()V
+-    .locals 1
+-
+-    .prologue
+-    .line 482
+-    invoke-static {}, Lcom/heyzap/mediation/d;->a()Lcom/heyzap/mediation/d;
+-
+-    move-result-object v0
+-
+-    .line 4548
+-    iget-object v0, v0, Lcom/heyzap/mediation/d;->c:Lcom/heyzap/common/c/j$a;
+-
+-    .line 482
+-    invoke-virtual {v0}, Lcom/heyzap/common/c/j$a;->a()V
++    .locals 0
+ 
+-    .line 483
+     return-void
+ .end method
+ 
+@@ -1333,43 +1135,8 @@
+ .end method
+ 
+ .method public static setGdprConsent(ZLandroid/content/Context;)V
+-    .locals 3
+-    .param p1    # Landroid/content/Context;
+-        .annotation build Landroid/support/annotation/NonNull;
+-        .end annotation
+-    .end param
+-
+-    .prologue
+-    const/4 v0, 0x0
+-
+-    .line 381
+-    const-string v1, "heyzap.privacy"
+-
+-    invoke-virtual {p1, v1, v0}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+-
+-    move-result-object v1
+-
+-    .line 382
+-    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+-
+-    move-result-object v1
+-
+-    const-string v2, "gdpr_consent"
+-
+-    if-eqz p0, :cond_0
+-
+-    const/4 v0, 0x1
+-
+-    .line 383
+-    :cond_0
+-    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+-
+-    move-result-object v0
+-
+-    .line 384
+-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
++    .locals 0
+ 
+-    .line 385
+     return-void
+ .end method
+ 
+@@ -1573,15 +1340,8 @@
+ .end method
+ 
+ .method public static shutdown()V
+-    .locals 1
+-
+-    .prologue
+-    .line 640
+-    const/4 v0, 0x1
+-
+-    sput-boolean v0, Lcom/heyzap/sdk/ads/HeyzapAds;->b:Z
++    .locals 0
+ 
+-    .line 641
+     return-void
+ .end method
+ 
+@@ -1597,130 +1357,31 @@
+ .end method
+ 
+ .method public static start(Ljava/lang/String;Landroid/app/Activity;)V
+-    .locals 2
+-
+-    .prologue
+-    .line 350
+-    const/4 v0, 0x0
+-
+-    const/4 v1, 0x0
+-
+-    invoke-static {p0, p1, v0, v1}, Lcom/heyzap/sdk/ads/HeyzapAds;->start(Ljava/lang/String;Landroid/app/Activity;ILcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
++    .locals 0
+ 
+-    .line 351
+     return-void
+ .end method
+ 
+ .method public static start(Ljava/lang/String;Landroid/app/Activity;I)V
+-    .locals 1
+-
+-    .prologue
+-    .line 341
+-    const/4 v0, 0x0
+-
+-    invoke-static {p0, p1, p2, v0}, Lcom/heyzap/sdk/ads/HeyzapAds;->start(Ljava/lang/String;Landroid/app/Activity;ILcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
++    .locals 0
+ 
+-    .line 342
+     return-void
+ .end method
+ 
+ .method public static start(Ljava/lang/String;Landroid/app/Activity;ILcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+     .locals 0
+ 
+-    .prologue
+-    .line 207
+-    invoke-static {p0, p1, p2, p3}, Lcom/heyzap/sdk/ads/HeyzapAds;->a(Ljava/lang/String;Landroid/content/Context;ILcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+-
+-    .line 208
+     return-void
+ .end method
+ 
+ .method public static start(Ljava/lang/String;Landroid/content/Context;ILcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+-    .locals 1
+-
+-    .prologue
+-    .line 366
+-    and-int/lit8 v0, p2, 0x8
+-
+-    if-nez v0, :cond_0
+-
+-    and-int/lit8 v0, p2, 0x20
+-
+-    if-nez v0, :cond_0
+-
+-    .line 367
+-    const-string v0, "Heyzap was not successfully started: Context is not an activity, and flag DISABLE_MEDIATION not set."
+-
+-    invoke-static {v0}, Lcom/heyzap/internal/DevLogger;->warn(Ljava/lang/String;)V
++    .locals 0
+ 
+-    .line 372
+-    :goto_0
+     return-void
+-
+-    .line 371
+-    :cond_0
+-    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, v0, p2, p3}, Lcom/heyzap/sdk/ads/HeyzapAds;->a(Ljava/lang/String;Landroid/content/Context;ILcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+-
+-    goto :goto_0
+ .end method
+ 
+ .method public static startTestActivity(Landroid/app/Activity;)V
+-    .locals 2
+-
+-    .prologue
+-    .line 211
+-    invoke-static {}, Lcom/heyzap/sdk/ads/HeyzapAds;->hasStarted()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 212
+-    const-string v0, "Heyzap needs to be started. Call HeyzapAds.start(\'<publisher_id>\', activity) from either the onCreate or onResume methods in your Activity."
+-
+-    invoke-static {v0}, Lcom/heyzap/internal/DevLogger;->error(Ljava/lang/String;)V
+-
+-    .line 213
+-    new-instance v0, Lcom/heyzap/sdk/ads/HeyzapAds$1;
+-
+-    invoke-direct {v0, p0}, Lcom/heyzap/sdk/ads/HeyzapAds$1;-><init>(Landroid/app/Activity;)V
+-
+-    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
++    .locals 0
+ 
+-    .line 226
+-    :goto_0
+     return-void
+-
+-    .line 221
+-    :cond_0
+-    const-class v0, Lcom/heyzap/sdk/ads/MediationTestActivity;
+-
+-    invoke-static {p0, v0}, Lcom/heyzap/internal/Utils;->a(Landroid/app/Activity;Ljava/lang/Class;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_1
+-
+-    .line 222
+-    const-string v0, "You need to add the test activity manifest to your AndroidManifest.xml: <activity android:name=\"com.heyzap.sdk.ads.MediationTestActivity\" />"
+-
+-    invoke-static {v0}, Lcom/heyzap/internal/DevLogger;->error(Ljava/lang/String;)V
+-
+-    goto :goto_0
+-
+-    .line 224
+-    :cond_1
+-    new-instance v0, Landroid/content/Intent;
+-
+-    const-class v1, Lcom/heyzap/sdk/ads/MediationTestActivity;
+-
+-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+-
+-    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+-
+-    goto :goto_0
+ .end method
+diff --git a/smali_classes3/com/apportable/heyzapads/HeyzapAdsBannerShim.smali b/smali_classes3/com/apportable/heyzapads/HeyzapAdsBannerShim.smali
+index 5a1cf5a..caeb0d9 100644
+--- a/smali_classes3/com/apportable/heyzapads/HeyzapAdsBannerShim.smali
++++ b/smali_classes3/com/apportable/heyzapads/HeyzapAdsBannerShim.smali
+@@ -61,40 +61,13 @@
+ .end method
+ 
+ .method public static loadBanner()V
+-    .locals 2
+-
+-    .prologue
+-    .line 29
+-    invoke-static {}, Lcom/apportable/activity/VerdeActivity;->getActivity()Lcom/apportable/activity/VerdeActivity;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/apportable/heyzapads/HeyzapAdsBannerShim$1;
+-
+-    invoke-direct {v1}, Lcom/apportable/heyzapads/HeyzapAdsBannerShim$1;-><init>()V
+-
+-    invoke-virtual {v0, v1}, Lcom/apportable/activity/VerdeActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++    .locals 0
+ 
+-    .line 54
+     return-void
+ .end method
+ 
+ .method public static setHidden(Z)V
+-    .locals 2
+-
+-    .prologue
+-    .line 57
+-    .line 58
+-    invoke-static {}, Lcom/apportable/activity/VerdeActivity;->getActivity()Lcom/apportable/activity/VerdeActivity;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/apportable/heyzapads/HeyzapAdsBannerShim$2;
+-
+-    invoke-direct {v1, p0}, Lcom/apportable/heyzapads/HeyzapAdsBannerShim$2;-><init>(Z)V
+-
+-    invoke-virtual {v0, v1}, Lcom/apportable/activity/VerdeActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++    .locals 0
+ 
+-    .line 77
+     return-void
+ .end method
+diff --git a/smali_classes3/com/apportable/heyzapads/HeyzapAdsDelegateShim.smali b/smali_classes3/com/apportable/heyzapads/HeyzapAdsDelegateShim.smali
+index ff560e8..f80777a 100644
+--- a/smali_classes3/com/apportable/heyzapads/HeyzapAdsDelegateShim.smali
++++ b/smali_classes3/com/apportable/heyzapads/HeyzapAdsDelegateShim.smali
+@@ -82,38 +82,8 @@
+ .end method
+ 
+ .method public static startListeningForCallbacks()V
+-    .locals 2
+-
+-    .prologue
+-    .line 38
+-    const-string v0, "[spenny] HeyzapAdsDelegateShim"
+-
+-    const-string v1, "startListeningForCallbacks"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 39
+-    invoke-static {}, Lcom/apportable/heyzapads/HeyzapAdsDelegateShim;->getInstance()Lcom/apportable/heyzapads/HeyzapAdsDelegateShim;
+-
+-    move-result-object v0
+-
+-    .line 40
+-    invoke-static {v0}, Lcom/heyzap/sdk/ads/InterstitialAd;->setOnStatusListener(Lcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+-
+-    .line 41
+-    invoke-static {v0}, Lcom/heyzap/sdk/ads/VideoAd;->setOnStatusListener(Lcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+-
+-    .line 42
+-    invoke-static {v0}, Lcom/heyzap/sdk/ads/IncentivizedAd;->setOnStatusListener(Lcom/heyzap/sdk/ads/HeyzapAds$OnStatusListener;)V
+-
+-    .line 43
+-    invoke-static {}, Lcom/apportable/heyzapads/HeyzapAdsDelegateShim;->getInstance()Lcom/apportable/heyzapads/HeyzapAdsDelegateShim;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/heyzap/sdk/ads/IncentivizedAd;->setOnIncentiveResultListener(Lcom/heyzap/sdk/ads/HeyzapAds$OnIncentiveResultListener;)V
++    .locals 0
+ 
+-    .line 44
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/com/apportable/heyzapads/HeyzapAdsSafeShowShim.smali b/smali_classes3/com/apportable/heyzapads/HeyzapAdsSafeShowShim.smali
+index ef888ac..74f6be4 100644
+--- a/smali_classes3/com/apportable/heyzapads/HeyzapAdsSafeShowShim.smali
++++ b/smali_classes3/com/apportable/heyzapads/HeyzapAdsSafeShowShim.smali
+@@ -15,40 +15,7 @@
+ .end method
+ 
+ .method public static safeShow()V
+-    .locals 2
+-
+-    .prologue
+-    .line 13
+-    const-string v0, "[HeyzapAdsSafeShowShim]"
+-
+-    const-string v1, "safeShow"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 15
+-    :try_start_0
+-    invoke-static {}, Lcom/apportable/activity/VerdeActivity;->getActivity()Lcom/apportable/activity/VerdeActivity;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/heyzap/sdk/ads/InterstitialAd;->display(Landroid/app/Activity;)V
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    .locals 0
+ 
+-    .line 21
+-    :goto_0
+     return-void
+-
+-    .line 17
+-    :catch_0
+-    move-exception v0
+-
+-    .line 18
+-    const-string v0, "[HeyzapAdsSafeShowShim]"
+-
+-    const-string v1, "safeShow EXCEPTION"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    goto :goto_0
+ .end method
+diff --git a/smali_classes3/com/noodlecake/noodlenews/NoodleNewsClient.smali b/smali_classes3/com/noodlecake/noodlenews/NoodleNewsClient.smali
+index 2874f19..02933ea 100644
+--- a/smali_classes3/com/noodlecake/noodlenews/NoodleNewsClient.smali
++++ b/smali_classes3/com/noodlecake/noodlenews/NoodleNewsClient.smali
+@@ -64,13 +64,7 @@
+ .method public static availableCampaignCount()I
+     .locals 1
+ 
+-    .prologue
+-    .line 211
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->availableCampaignCount()I
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+@@ -106,28 +100,15 @@
+ .method public static getNativeCreative()Ljava/lang/String;
+     .locals 1
+ 
+-    .prologue
+-    .line 247
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->getNativeCreative()Ljava/lang/String;
+-
+-    move-result-object v0
++    const/4 v0, 0x0
+ 
+     return-object v0
+ .end method
+ 
+ .method public static getNativeCreative(Z)Ljava/lang/String;
+     .locals 1
+-    .param p0, "explicit"    # Z
+ 
+-    .prologue
+-    .line 251
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0, p0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->getNativeCreative(Z)Ljava/lang/String;
+-
+-    move-result-object v0
++    const/4 v0, 0x0
+ 
+     return-object v0
+ .end method
+@@ -178,59 +159,31 @@
+ .method public static hasPendingCreative()Z
+     .locals 1
+ 
+-    .prologue
+-    .line 215
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->hasPendingCreative()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+ 
+ .method public static hasPendingCreative(Lcom/noodlecake/noodlenews/promotion/Creative$Type;)Z
+     .locals 1
+-    .param p0, "creativeType"    # Lcom/noodlecake/noodlenews/promotion/Creative$Type;
+ 
+-    .prologue
+-    .line 223
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0, p0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->hasPendingCreative(Lcom/noodlecake/noodlenews/promotion/Creative$Type;)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+ 
+ .method public static hasPendingCreative(Lcom/noodlecake/noodlenews/promotion/Creative$Type;Z)Z
+     .locals 1
+-    .param p0, "creativeType"    # Lcom/noodlecake/noodlenews/promotion/Creative$Type;
+-    .param p1, "explicit"    # Z
+ 
+-    .prologue
+-    .line 227
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0, p0, p1}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->hasPendingCreative(Lcom/noodlecake/noodlenews/promotion/Creative$Type;Z)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+ 
+ .method public static hasPendingCreative(Z)Z
+     .locals 1
+-    .param p0, "explicit"    # Z
+ 
+-    .prologue
+-    .line 219
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0, p0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->hasPendingCreative(Z)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+@@ -238,13 +191,7 @@
+ .method public static hasPushCampaign()Z
+     .locals 1
+ 
+-    .prologue
+-    .line 231
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->hasPushCampaign()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+@@ -515,90 +462,33 @@
+ .end method
+ 
+ .method public static showCreative()V
+-    .locals 1
+-
+-    .prologue
+-    .line 239
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->showCreative()V
++    .locals 0
+ 
+-    .line 240
+     return-void
+ .end method
+ 
+ .method public static showCreative(Z)V
+-    .locals 1
+-    .param p0, "explicit"    # Z
+-
+-    .prologue
+-    .line 243
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0, p0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->showCreative(Z)V
++    .locals 0
+ 
+-    .line 244
+     return-void
+ .end method
+ 
+ .method public static showMoreGames()V
+-    .locals 1
+-
+-    .prologue
+-    .line 263
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->showMoreGames()V
++    .locals 0
+ 
+-    .line 264
+     return-void
+ .end method
+ 
+ .method public static showPushCampaign()Z
+     .locals 1
+ 
+-    .prologue
+-    .line 235
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->showPushCampaign()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+ 
+ .method public static startSession(Landroid/app/Activity;Ljava/lang/String;Z)V
+-    .locals 2
+-    .param p0, "activity"    # Landroid/app/Activity;
+-    .param p1, "platform"    # Ljava/lang/String;
+-    .param p2, "gdpr"    # Z
+-
+-    .prologue
+-    .line 188
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsConfiguration;->NOODLENEWS_CLASS:Ljava/lang/Class;
+-
+-    sget-object v1, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/Class;->isInstance(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 189
+-    invoke-static {p0, p1, p2}, Lcom/noodlecake/noodlenews/NoodleNewsClient;->makeClient(Landroid/app/Activity;Ljava/lang/String;Z)Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    move-result-object v0
+-
+-    sput-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    .line 191
+-    :cond_0
+-    sget-object v0, Lcom/noodlecake/noodlenews/NoodleNewsClient;->client:Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;
+-
+-    invoke-interface {v0, p0, p2}, Lcom/noodlecake/noodlenews/INoodleNewsBaseClient;->startSession(Landroid/app/Activity;Z)V
++    .locals 0
+ 
+-    .line 192
+     return-void
+ .end method
+diff --git a/smali_classes3/com/noodlecake/noodlewebview/NoodleWebView.smali b/smali_classes3/com/noodlecake/noodlewebview/NoodleWebView.smali
+index cc3a4e9..2ba03e4 100644
+--- a/smali_classes3/com/noodlecake/noodlewebview/NoodleWebView.smali
++++ b/smali_classes3/com/noodlecake/noodlewebview/NoodleWebView.smali
+@@ -15,25 +15,7 @@
+ .end method
+ 
+ .method public static showBlockheadsWebView(Ljava/lang/String;ZJ)V
+-    .locals 2
+-
+-    .prologue
+-    .line 29
+-    invoke-static {}, Lcom/apportable/MainThread;->getHandler()Landroid/os/Handler;
+-
+-    move-result-object v0
+-
+-    .line 30
+-    if-eqz v0, :cond_0
+-
+-    .line 31
+-    new-instance v1, Lcom/noodlecake/noodlewebview/NoodleWebView$1;
+-
+-    invoke-direct {v1, p0, p1, p2, p3}, Lcom/noodlecake/noodlewebview/NoodleWebView$1;-><init>(Ljava/lang/String;ZJ)V
+-
+-    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++    .locals 0
+ 
+-    .line 43
+-    :cond_0
+     return-void
+ .end method

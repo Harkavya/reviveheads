@@ -1,0 +1,15 @@
+{
+  "libApplication.so": {
+    "original": "76934f2f5b0b4e87dda85303b2deb013",
+    "patched": "86a8bf74fbbfa93f27c614e883a2a854",
+    "patched_nocrystals": "8302de21249b4fdae1b755c3993aa272"
+  },
+  "libCoreGraphics.so": {
+    "original": "1313751464e692db707b17b7dfcbef36",
+    "patched": "6d776b000753f384542f7eefad7c6030"
+  },
+  "libCoreFoundation.so": {
+    "original": "72abafc659766868003105c60daeb00e",
+    "patched": "7957004628d17caff271668daadf9742"
+  }
+}
